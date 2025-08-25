@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio – Farhan AL Hakim</title>
+  
+  <!--
+    CARA PAKAI DI WEBFLOW:
+    1) Tambahkan Embed (</>) lalu tempel seluruh kode ini; atau masukkan CSS-nya ke Project Settings > Custom Code.
+    2) Samakan class di elemen Webflow-mu dengan class di template ini (misalnya .navbar, .hero, .projects, dst.).
+    3) Edit teks/gambar sesuai kebutuhan.
+  -->
+
+  <style>
+    /* =====================
+       VARIABEL & THEME
+       ===================== */
+    :root {
+      --bg: #0a0a0b;
+      --card: #111114;
+      --muted: #b8bcc6;
+      --text: #e7eaf0;
+      --primary: #6ae3ff;   /* aksen neon lembut */
+      --accent: #8b5cf6;    /* ungu */
+      --border: rgba(255,255,255,.08);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --maxw: 1100px;
+    }
+
+    /* Preferensi dark mode user */
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #0e0f12; }
+    }
+
+    /* =====================
+       RESET RINGAN
+       ===================== */
+    * { box-sizing: border-box; }
+    html,body { height: 100%; }
+    body {
+      margin: 0;
+      background: radial-gradient(1000px 500px at 80% -10%, rgba(106,227,255,0.12), transparent),
+                  radial-gradient(800px 400px at -10% 10%, rgba(139,92,246,0.10), transparent),
+                  var(--bg);
+      color: var(--text);
+      font: 500 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      letter-spacing: .2px;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* =====================
+       LAYOUT & UTILITIES
+       ===================== */
+    .container { width: min(100%, var(--maxw)); margin-inline: auto; padding-inline: 20px; }
+    .grid { display: grid; gap: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0));
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.2); }
+    .btn.primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #0b0c0f; font-weight: 700; }
+    .pill { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+
+    section { padding: 64px 0; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
+    }
+
+    h1,h2,h3 { line-height: 1.2; margin: 0 0 12px; }
+    h1 { font-size: clamp(28px, 3.5vw, 44px); }
+    h2 { font-size: clamp(22px, 2.6vw, 32px); }
+    h3 { font-size: clamp(18px, 2vw, 24px); }
+    p  { margin: 0 0 10px; color: var(--muted); }
+
+    /* =====================
+       NAVBAR
+       ===================== */
+    .navbar {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(160%) blur(10px);
+      background: rgba(10,10,11,.35); border-bottom: 1px solid var(--border);
+    }
+    .navbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .4px; }
+    .brand .dot { width: 10px; height: 10px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--accent)); box-shadow: 0 0 0 3px rgba(106,227,255,.2); }
+    .nav { display: flex; align-items: center; gap: 16px; }
+
+    /* =====================
+       HERO
+       ===================== */
+    .hero { padding-top: 80px; padding-bottom: 40px; }
+    .hero .grid { grid-template-columns: 1.2fr .8fr; align-items: center; }
+    .hero-sub { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .spark { width: 14px; height: 14px; background: radial-gradient(circle at 30% 30%, #fff, transparent 70%),
+                                 radial-gradient(circle at 70% 70%, var(--primary), transparent 70%);
+             border-radius: 50%; filter: blur(.4px); box-shadow: 0 0 18px rgba(106,227,255,.55); }
+    .hero p { max-width: 640px; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    .hero-visual { aspect-ratio: 4/3; border-radius: calc(var(--radius) + 8px); overflow: hidden; position: relative; }
+    .hero-visual::after { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 300px at 70% 20%, rgba(139,92,246,.18), transparent); pointer-events: none; }
+
+    /* =====================
+       PROJECTS
+       ===================== */
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .projects .grid { grid-template-columns: repeat(3, 1fr); }
+    .project-card { padding: 0; overflow: hidden; }
+    .project-cover { aspect-ratio: 16/10; background: #0f1116; display: grid; place-items: center; border-bottom: 1px solid var(--border); }
+    .project-body { padding: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    /* =====================
+       ABOUT
+       ===================== */
+    .about .grid { grid-template-columns: 1fr 1fr; }
+
+    /* =====================
+       CONTACT
+       ===================== */
+    .contact .grid { grid-template-columns: 1.2fr .8fr; }
+    .field { display: grid; gap: 6px; }
+    .input, .textarea {
+      width: 100%; background: #0c0d11; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; color: var(--text); outline: none; transition: border-color .18s ease;
+    }
+    .textarea { min-height: 120px; resize: vertical; }
+    .input:focus, .textarea:focus { border-color: rgba(255,255,255,.25); }
+
+    footer { padding: 24px 0 48px; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
+
+    /* =====================
+       MEDIA QUERIES (BREAKPOINTS)
+       Sesuaikan angka sesuai kebiasaanmu – ini contoh umum.
+       ===================== */
+    @media (max-width: 1200px) {
+      :root { --maxw: 1000px; }
+      .projects .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 992px) {
+      .hero .grid { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; margin-bottom: 16px; }
+      .projects .grid { grid-template-columns: repeat(2, 1fr); }
+      .about .grid, .contact .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { display: none; } /* contoh: sembunyikan menu, ganti ke hamburger di Webflow */
+      section { padding: 48px 0; }
+      .projects .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 576px) {
+      .btn { width: 100%; }
+      .cta { gap: 8px; }
+      .container { padding-inline: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container wrap">
+      <a href="#" class="brand"><span class="dot"></span> Farhan.dev</a>
+      <nav class="nav">
+        <a href="#projects">Proyek</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container grid">
+      <div>
+        <div class="hero-sub"><span class="spark"></span><span class="pill">Front‑End • UI Dev</span></div>
+        <h1>Bangun website cepat, rapi, dan responsif.</h1>
+        <p>Saya membantu UMKM, startup, dan personal brand memiliki website modern dengan performa tinggi dan tampilan profesional.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Konsultasi Gratis</a>
+          <a class="btn" href="#projects">Lihat Proyek</a>
+        </div>
+      </div>
+      <div class="hero-visual card">
+        <!-- Ganti dengan gambar/preview karya -->
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Ilustrasi coding" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="projects">
+    <div class="container">
+      <div class="section-head">
+        <h2>Proyek Terbaru</h2>
+        <span class="pill">Grid responsif dengan media query</span>
+      </div>
+      <div class="grid">
+        <!-- Card 1 -->
+        <article class="card project-card">
+          <div class="project-cover"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="Dashboard"></div>
+          <div class="project-body">
+            <h3>Dashboard Analytics</h3>
+            <p>SPA ringan, state manajemen efisien, animasi halus.</p>
+            <div class="tags">
+              <span class="pill">HTML</span>
+              <span class="pill">CSS</span>
+              <span class="pill">JS</span>
+            </div>
+          </div>
+        </article>
+        <!-- Card 2 -->
+        <article class="card project-card">
+          <div class="project-cover"><img src="https://images.unsplash.com/photo-1551281044-8d8d0d8b1a98?q=80&w=1200&auto=format&fit=crop" alt="Landing Page"></div>
+          <div class="project-body">
+            <h3>Landing Page UMKM</h3>
+            <p>Konversi tinggi, layout modular, performa optimal.</p>
+            <div class="tags">
+              <span class="pill">Webflow</span>
+              <span class="pill">SEO</span>
+            </div>
+          </div>
+        </article>
+        <!-- Card 3 -->
+        <article class="card project-card">
+          <div class="project-cover"><img src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1200&auto=format&fit=crop" alt="E‑commerce"></div>
+          <div class="project-body">
+            <h3>E‑commerce Minimal</h3>
+            <p>Desain bersih, checkout sederhana, responsif total.</p>
+            <div class="tags">
+              <span class="pill">Tailwind</span>
+              <span class="pill">Alpine</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="container grid">
+      <div class="card">
+        <h2>Tentang Saya</h2>
+        <p>Saya fokus pada antarmuka yang cepat, accessible, dan mudah dirawat. Workflow rapi: desain → komponen → integrasi → optimasi.</p>
+      </div>
+      <div class="card">
+        <h3>Keahlian</h3>
+        <p>HTML, CSS (SCSS/Tailwind), JavaScript, Webflow, aksesibilitas, performa web, version control, integrasi API.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="container grid">
+      <div class="card">
+        <h2>Hubungi</h2>
+        <p>Kirim pertanyaan/proyek dan saya akan balas secepatnya.</p>
+        <form onsubmit="event.preventDefault(); alert('Terima kasih! Pesan terkirim.');">
+          <div class="grid" style="grid-template-columns: 1fr 1fr;">
+            <label class="field">
+              <span>Nama</span>
+              <input class="input" required placeholder="Nama lengkap" />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input class="input" type="email" required placeholder="email@domain.com" />
+            </label>
+          </div>
+          <label class="field" style="margin-top: 10px;">
+            <span>Pesan</span>
+            <textarea class="textarea" required placeholder="Ceritakan kebutuhanmu…"></textarea>
+          </label>
+          <div style="margin-top: 14px; display:flex; gap:10px;">
+            <button class="btn primary" type="submit">Kirim Pesan</button>
+            <a class="btn" href="mailto:email@domain.com">Email Langsung</a>
+          </div>
+        </form>
+      </div>
+      <aside class="card">
+        <h3>Info</h3>
